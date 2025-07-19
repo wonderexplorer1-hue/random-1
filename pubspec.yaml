@@ -69,8 +69,9 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
      - assets/images/google.png
-     - assets/images/apple.png
      - assets/images/applee.png
+     - assets/images/pick_one.png
+
 
 
   # An image asset can refer to one or more resolution-specific "variants", see
