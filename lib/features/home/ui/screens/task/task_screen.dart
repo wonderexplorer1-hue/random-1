@@ -16,13 +16,16 @@ import '../../widgets/custom_task_screen_app_bar.dart';
 class TaskScreen extends ConsumerWidget {
   const TaskScreen({super.key});
 
-  void _onTapTask(context, TaskModel task) {
+  void _onTapTask(context, WidgetRef ref, TaskModel task) {
     showDialog(context: context, barrierColor: Colors.black.withOpacity(0.7), builder: (context) {
       return AlertDialog(
         title: Text(task.taskTitle, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16.sp),),
         content: Text(task.taskDescription, style: TextStyle(fontWeight: FontWeight.w400, fontSize: 14.sp),),
         actions: [
-          ElevatedButton(onPressed: () => context.pop(), style: ElevatedButton.styleFrom(backgroundColor: AppColors.primaryColor), child: Text('Ask', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13.sp, color: Colors.black),),),
+          ElevatedButton(onPressed: () {
+            ref.read(taskProvider.notifier).markTaskAsCompleted(task.id);
+            context.pop();
+          }, style: ElevatedButton.styleFrom(backgroundColor: AppColors.primaryColor), child: Text('Ask', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13.sp, color: Colors.black),),),
         ],
       );
     });
@@ -86,7 +89,7 @@ class TaskScreen extends ConsumerWidget {
                         return GestureDetector(
                           onTap: () {
                             task.isCompleted == false
-                                ? _onTapTask(context, task)
+                                ? _onTapTask(context, ref, task)
                                 : null;
                           },
                           child: CustomTaskCard(
