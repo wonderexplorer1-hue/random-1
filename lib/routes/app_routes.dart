@@ -6,11 +6,12 @@ import 'package:josuesos/features/home/ui/screens/task/task_screen.dart';
 import 'package:josuesos/features/home/ui/screens/task_history/task_history_screen.dart';
 import '../features/profile/ui/screen/profile_screen.dart';
 import 'package:josuesos/features/auth/ui/screens/skill_picker_screen.dart';
+import '../features/settings/ui/screen/settings_screen.dart';
 import 'routes_name.dart';
 
 class AppRoutes {
   static final GoRouter router = GoRouter(
-    initialLocation: RoutesName.chatScreen,
+    initialLocation: RoutesName.settingsScreen,
     routes: [
       GoRoute(
         path: RoutesName.login,
@@ -29,6 +30,9 @@ class AppRoutes {
       ),
       GoRoute( path: RoutesName.chatScreen,
         builder: (context, state) => const ChatScreen(),
+      ),
+      GoRoute( path: RoutesName.settingsScreen,
+        builder: (context, state) => const SettingsScreen(),
       ),
     ],
 
