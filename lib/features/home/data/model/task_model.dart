@@ -12,4 +12,20 @@ class TaskModel {
     required this.isCompleted,
     required this.taskPoint,
   });
+
+  TaskModel copyWith({
+    String? id,
+    String? taskTitle,
+    String? taskDescription,
+    bool? isCompleted,
+    int? taskPoint,
+  }) {
+    return TaskModel(
+      id: id ?? this.id,
+      taskTitle: taskTitle ?? this.taskTitle,
+      taskDescription: taskDescription ?? this.taskDescription,
+      isCompleted: isCompleted ?? this.isCompleted,
+      taskPoint: taskPoint ?? this.taskPoint,
+    );
+  }
 }

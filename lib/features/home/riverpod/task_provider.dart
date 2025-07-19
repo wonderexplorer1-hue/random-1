@@ -31,4 +31,16 @@ class TaskStateNotifier extends StateNotifier<TaskState> {
     final completedList = taskList.where((task) => task.isCompleted == true).toList();
     return completedList;
   }
+
+  void markTaskAsCompleted(String taskId) {
+    state = state.copyWith(
+      taskList: state.taskList.map((task) {
+        if (task.id == taskId) {
+          return task.copyWith(isCompleted: true);
+        }
+        return task;
+      }).toList(),
+    );
+    _initializeCompletedTasks();
+  }
 }
