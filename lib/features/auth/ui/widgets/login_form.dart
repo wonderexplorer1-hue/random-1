@@ -29,14 +29,14 @@ class _LoginFormState extends ConsumerState<LoginForm> {
             decoration: InputDecoration(labelText: 'Password'),
           ),
           SizedBox(height: 20),
-          ElevatedButton(
-            onPressed: () {
-              final username = _usernameController.text;
-              final password = _passwordController.text;
-              ref.read(loginViewModelProvider.notifier).login(username, password);
-            },
-            child: Text('Login'),
-          ),
+          // ElevatedButton(
+          //   onPressed: () {
+          //     final username = _usernameController.text;
+          //     final password = _passwordController.text;
+          //     ref.read(loginViewModelProvider.notifier).login(username, password);
+          //   },
+          //   child: Text('Login'),
+          // ),
         ],
       ),
     );
