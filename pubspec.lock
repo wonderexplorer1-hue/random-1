@@ -160,6 +160,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.2.1"
+  gradient_circular_progress_indicator:
+    dependency: "direct main"
+    description:
+      name: gradient_circular_progress_indicator
+      sha256: "0a9d69c1226b6f273b365aa9fabf92de4ee353dfb185c9dcbc04aa97178037df"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.4"
+  gradient_progress_bar:
+    dependency: "direct main"
+    description:
+      name: gradient_progress_bar
+      sha256: "7a2b2900efe2afa64a410eefafe06de9ee15d4b55b63fd9c4f7e631a5339c91b"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.7"
   http:
     dependency: transitive
     description:
@@ -392,6 +408,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.1"
+  simple_circular_progress_bar:
+    dependency: "direct main"
+    description:
+      name: simple_circular_progress_bar
+      sha256: e661ca942fbc617298e975b41fde19003d995de73ca6c2a1526c54d52f07151b
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.2"
   sky_engine:
     dependency: transitive
     description: flutter

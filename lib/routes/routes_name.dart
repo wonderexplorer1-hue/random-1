@@ -4,5 +4,6 @@ class RoutesName {
   static const String login = '/';
   static const String homeTask = '/home_task';
   static const String homeTaskHistory = '/home_task_history';
+  static const String profileScreen = '/profileScreen';
 
 }
