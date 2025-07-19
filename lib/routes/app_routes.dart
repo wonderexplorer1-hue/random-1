@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:josuesos/features/auth/ui/screens/login_screen.dart';
 import '../features/profile/ui/screen/profile_screen.dart';
+import 'package:josuesos/features/auth/ui/screens/skill_picker_screen.dart';
 import 'routes_name.dart';
 
 class AppRoutes {
