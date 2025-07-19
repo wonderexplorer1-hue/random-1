@@ -26,7 +26,7 @@ class CircularProgressWidget extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
+            SizedBox(
               width: 100.w,
               height: 100.h,
               child: SimpleCircularProgressBar(
