@@ -6,5 +6,6 @@ class RoutesName {
   static const String homeTaskHistory = '/home_task_history';
   static const String profileScreen = '/profileScreen';
   static const String chatScreen = '/chatScreen';
+  static const String settingsScreen = '/settingsScreen';
 
 }
