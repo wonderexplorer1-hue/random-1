@@ -19,21 +19,25 @@ class _AiMentorScreenState extends ConsumerState<AiMentorScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(aiMentorTextProvider.notifier).setText('Generating your AI Mentor');
-      ref.read(aiMentorTextProvider.notifier).startWave();
 
-      Future.delayed(const Duration(seconds: 5), () {
-        ref.read(aiMentorTextProvider.notifier).stopWave();
-        ref.read(aiMentorTextProvider.notifier).setMentorName('AIRA');
-        ref.read(aiMentorTextProvider.notifier).setText(
-          'Hello Josue, I’m your AI mentor Aira, here to guide you as you build fluency and confidence in English. '
-              'With consistent support and personalized motivation, you’re set up for real, lasting progress.',
-        );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final notifier = ref.read(aiMentorTextProvider.notifier);
+
+      notifier.setText('Generating your AI Mentor');
+      notifier.startWave();
+
+      Future.delayed(const Duration(seconds: 5), () async {
+        notifier.stopWave();
+        notifier.setMentorName('AIRA');
+
+        const finalText = 'Hello Josue, I’m your AI mentor Aira, here to guide you as you build fluency and confidence in English. '
+            'With consistent support and personalized motivation, you’re set up for real, lasting progress.';
+
+        notifier.setText('');
+        await notifier.animateTextTyping(finalText);
       });
     });
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -78,9 +82,17 @@ class _AiMentorScreenState extends ConsumerState<AiMentorScreen> {
               SizedBox(height: 40.h),
               Consumer(
                 builder: (context, ref, child) {
-                  final text = ref.watch(aiMentorTextProvider).text;
-                  return Text(text, textAlign: TextAlign.justify, style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.w400),);
-                }
+                  final textProvider = ref.watch(aiMentorTextProvider);
+                  return Text(
+                    textProvider.text == '' ? textProvider.animatedText : textProvider.text,
+                    textAlign: TextAlign.justify,
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  );
+                },
               ),
               Spacer(),
               Text('Start Learning'),

@@ -6,7 +6,7 @@ final aiMentorTextProvider = StateNotifierProvider<AiMentorTextStateNotifier, Ai
 });
 
 class AiMentorTextStateNotifier extends StateNotifier<AiMentorTextState> {
-  AiMentorTextStateNotifier() : super(AiMentorTextState(mentorName: '', text: '', isWavePlaying: false));
+  AiMentorTextStateNotifier() : super(AiMentorTextState(mentorName: '', text: '', animatedText: '', isWavePlaying: false));
 
   void setMentorName(String name) {
     state = state.copyWith(mentorName: name);
@@ -22,5 +22,14 @@ class AiMentorTextStateNotifier extends StateNotifier<AiMentorTextState> {
 
   void stopWave() {
     state = state.copyWith(isWavePlaying: false);
+  }
+
+  Future<void> animateTextTyping(String fullText, {Duration delay = const Duration(milliseconds: 40)}) async {
+    state = state.copyWith(animatedText: '');
+    for (int i = 0; i <= fullText.length; i++) {
+      final partial = fullText.substring(0, i);
+      state = state.copyWith(animatedText: partial);
+      await Future.delayed(delay);
+    }
   }
 }
