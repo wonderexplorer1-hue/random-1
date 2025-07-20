@@ -8,5 +8,6 @@ class RoutesName {
   static const String reviewScreen = '/reviewScreen';
   static const String chatScreen = '/chatScreen';
   static const String settingsScreen = '/settingsScreen';
+  static const String aiMentorScreen = '/aiMentorScreen';
 
 }
