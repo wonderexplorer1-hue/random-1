@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:josuesos/features/ai_mentor/ui/screen/ai_mentor_screen.dart';
 import 'package:josuesos/features/auth/ui/screens/login_screen.dart';
 import 'package:josuesos/features/chat/ui/screen/chat_screen.dart';
 import 'package:josuesos/features/home/ui/screens/task/task_screen.dart';
@@ -11,7 +12,7 @@ import 'routes_name.dart';
 
 class AppRoutes {
   static final GoRouter router = GoRouter(
-    initialLocation: RoutesName.settingsScreen,
+    initialLocation: RoutesName.aiMentorScreen,
     routes: [
       GoRoute(
         path: RoutesName.login,
@@ -33,6 +34,9 @@ class AppRoutes {
       ),
       GoRoute( path: RoutesName.settingsScreen,
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute( path: RoutesName.aiMentorScreen,
+        builder: (context, state) => const AiMentorScreen(),
       ),
     ],
 
