@@ -7,6 +7,7 @@ import 'package:josuesos/features/home/ui/screens/task/task_screen.dart';
 import 'package:josuesos/features/home/ui/screens/task_history/task_history_screen.dart';
 import '../features/profile/ui/screen/profile_screen.dart';
 import 'package:josuesos/features/auth/ui/screens/skill_picker_screen.dart';
+import '../features/review/ui/screen/review_screen.dart';
 import '../features/settings/ui/screen/settings_screen.dart';
 import 'routes_name.dart';
 
@@ -28,6 +29,9 @@ class AppRoutes {
       ),
       GoRoute( path: RoutesName.profileScreen,
         builder: (context, state) => const ProfileScreen(),
+      ),
+      GoRoute( path: RoutesName.reviewScreen,
+        builder: (context, state) => const ReviewScreen(),
       ),
       GoRoute( path: RoutesName.chatScreen,
         builder: (context, state) => const ChatScreen(),

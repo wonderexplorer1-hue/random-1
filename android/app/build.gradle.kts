@@ -8,7 +8,7 @@ plugins {
 android {
     namespace = "com.example.josuesos"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = "27.3.13750724"
+    ndkVersion = "21.3.6528147"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
