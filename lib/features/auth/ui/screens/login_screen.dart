@@ -58,7 +58,7 @@ class LoginScreen extends StatelessWidget {
 
             ElevatedButton(
               onPressed: () {
-                context.go(RoutesName.selectedSkill);
+                context.go(RoutesName.pickSkill);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.black,
