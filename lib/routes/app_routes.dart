@@ -6,6 +6,8 @@ import 'package:josuesos/features/chat/ui/screen/chat_screen.dart';
 import 'package:josuesos/features/home/ui/screens/task/task_screen.dart';
 import 'package:josuesos/features/home/ui/screens/task_history/task_history_screen.dart';
 import '../features/parent/ui/parent_screen.dart';
+import '../features/pick_skill/ui/pick_skill.dart';
+import '../features/pick_skill/ui/selected_skill.dart';
 import '../features/profile/ui/screen/profile_screen.dart';
 import 'package:josuesos/features/auth/ui/screens/skill_picker_screen.dart';
 import '../features/review/ui/screen/review_screen.dart';
@@ -14,7 +16,7 @@ import 'routes_name.dart';
 
 class AppRoutes {
   static final GoRouter router = GoRouter(
-    initialLocation: RoutesName.parentScreen,
+    initialLocation: RoutesName.selectedSkill,
     routes: [
       GoRoute(
         path: RoutesName.login,
@@ -45,6 +47,12 @@ class AppRoutes {
       ),
       GoRoute( path: RoutesName.parentScreen,
         builder: (context, state) =>  ParentScreen(),
+      ),
+      GoRoute( path: RoutesName.pickSkill,
+        builder: (context, state) =>  PickSkill(),
+      ),
+      GoRoute( path: RoutesName.selectedSkill,
+        builder: (context, state) =>  SelectedSkill(),
       ),
     ],
 
