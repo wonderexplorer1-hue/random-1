@@ -10,5 +10,7 @@ class RoutesName {
   static const String settingsScreen = '/settingsScreen';
   static const String aiMentorScreen = '/aiMentorScreen';
   static const String parentScreen = '/parentScreen';
+  static const String pickSkill = '/pickSkill';
+  static const String selectedSkill = '/selectedSkill';
 
 }
