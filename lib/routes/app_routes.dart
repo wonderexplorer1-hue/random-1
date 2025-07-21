@@ -5,6 +5,7 @@ import 'package:josuesos/features/auth/ui/screens/login_screen.dart';
 import 'package:josuesos/features/chat/ui/screen/chat_screen.dart';
 import 'package:josuesos/features/home/ui/screens/task/task_screen.dart';
 import 'package:josuesos/features/home/ui/screens/task_history/task_history_screen.dart';
+import '../features/parent/ui/parent_screen.dart';
 import '../features/profile/ui/screen/profile_screen.dart';
 import 'package:josuesos/features/auth/ui/screens/skill_picker_screen.dart';
 import '../features/review/ui/screen/review_screen.dart';
@@ -13,7 +14,7 @@ import 'routes_name.dart';
 
 class AppRoutes {
   static final GoRouter router = GoRouter(
-    initialLocation: RoutesName.aiMentorScreen,
+    initialLocation: RoutesName.parentScreen,
     routes: [
       GoRoute(
         path: RoutesName.login,
@@ -41,6 +42,9 @@ class AppRoutes {
       ),
       GoRoute( path: RoutesName.aiMentorScreen,
         builder: (context, state) => const AiMentorScreen(),
+      ),
+      GoRoute( path: RoutesName.parentScreen,
+        builder: (context, state) =>  ParentScreen(),
       ),
     ],
 
