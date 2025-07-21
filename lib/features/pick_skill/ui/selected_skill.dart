@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:josuesos/routes/routes_name.dart';
 
 import '../riverpod/select_skill_provider.dart';
 
@@ -252,21 +254,12 @@ class SelectedSkill extends ConsumerWidget {
                 ],
               ),
 
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Center(
                 child: ElevatedButton(
-                  onPressed:
-                      acceptedTerms
-                          ? () {
-                            final lang = ref.read(selectedLanguageProvider);
-                            final nick = nicknameController.text;
-                            final value = ref.read(learningSliderProvider);
-                            debugPrint(
-                              "Language: $lang, Nickname: $nick, Intensity: $value",
-                            );
-                            // Handle review logic
-                          }
-                          : null,
+                  onPressed: () {
+                    context.go(RoutesName.reviewScreen);
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.cyan,
                     padding: const EdgeInsets.symmetric(
@@ -283,6 +276,7 @@ class SelectedSkill extends ConsumerWidget {
                   ),
                 ),
               ),
+
               const SizedBox(height: 40),
             ],
           ),
