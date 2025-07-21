@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../routes/routes_name.dart';
 import '../../reverpod/review_provider.dart';
 
 class ReviewScreen extends ConsumerWidget {
@@ -87,25 +89,27 @@ class ReviewScreen extends ConsumerWidget {
                   ),
                 ),
                 onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      return AlertDialog(
-                        title: Text('Finalize Selection'),
-                        content: Text(
-                          'Proceed to generate your AI Mentor to finalize your selection.',
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                            child: Text('Close'),
-                          ),
-                        ],
-                      );
-                    },
-                  );
+
+                  context.go(RoutesName.aiMentorScreen);
+                  // showDialog(
+                  //   context: context,
+                  //   builder: (context) {
+                  //     return AlertDialog(
+                  //       title: Text('Finalize Selection'),
+                  //       content: Text(
+                  //         'Proceed to generate your AI Mentor to finalize your selection.',
+                  //       ),
+                  //       actions: [
+                  //         TextButton(
+                  //           onPressed: () {
+                  //             Navigator.of(context).pop();
+                  //           },
+                  //           child: Text('Close'),
+                  //         ),
+                  //       ],
+                  //     );
+                  //   },
+                  // );
                 },
                 child: Text(
                   'Finalize',

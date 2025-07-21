@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../routes/routes_name.dart';
 
 class LoginScreen extends StatelessWidget {
   final TextEditingController _emailController = TextEditingController();
@@ -54,7 +57,9 @@ class LoginScreen extends StatelessWidget {
             SizedBox(height: 20.h),
 
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                context.go(RoutesName.pickSkill);
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.black,
                 minimumSize: Size(double.infinity, 50.h),

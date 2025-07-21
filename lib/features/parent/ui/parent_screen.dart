@@ -44,7 +44,7 @@ class ParentScreen extends ConsumerWidget {
                 duration: const Duration(milliseconds: 200),
                 transform: Matrix4.translationValues(
                   0,
-                  isSelected ? -30 : 0,
+                  isSelected ? -40 : 0,
                   0,
                 ),
                 child:
