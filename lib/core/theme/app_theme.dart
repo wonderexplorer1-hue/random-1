@@ -26,7 +26,6 @@ class AppTheme {
         backgroundColor: AppColors.secondaryColor,
       ),
       colorScheme: ColorScheme(
-        background: AppColors.backgroundColor,  // Background color
         brightness: Brightness.light,  // Specify the brightness
         primary: AppColors.primaryColor,  // Primary color
         onPrimary: AppColors.onPrimary,  // Text color on primary
@@ -35,8 +34,7 @@ class AppTheme {
         error: AppColors.errorColor,  // Error color
         onError: AppColors.onError,  // Text color on error
         surface: Colors.white,  // Surface color
-        onSurface: AppColors.onSurface,  // Text color on surface
-        onBackground: AppColors.onBackground,  // Text color on background
+        onSurface: AppColors.onSurface,  // Text color on background
       ),
     );
   }
